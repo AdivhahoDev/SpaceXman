@@ -39,7 +39,8 @@
 </head>
 <body>
     <nav>
-        <a href="index.html" class="logo">SPCXMN.</a>
+        <!-- LOGO CHANGED TO SPXM -->
+        <a href="index.html" class="logo">SPXM.</a>
         <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
         <div class="nav-links" id="navLinks">
             <a href="shop.html">Shop All</a>
@@ -55,12 +56,10 @@
     <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
 
     <script>
-        // Mobile Menu Logic
         function toggleMenu() {
             document.getElementById('navLinks').classList.toggle('active');
         }
 
-        // PRODUCT DATABASE 
         const products = [
             { id: 1, name: "Spacex Vision Tee", price: 445.00, img: "chikupa4.jpeg", colors: ["Black", "White"] },
             { id: 2, name: "Utility Cargo Shorts", price: 355.00, img: "vhurukhup.jpeg", colors: ["Blue Denim", "Black"] },
@@ -82,16 +81,13 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const productId = parseInt(urlParams.get('id')) || 1;
-
         const product = products.find(p => p.id === productId) || products[0];
 
         if (!products.some(p => p.id === productId)) {
             history.replaceState(null, '', `?id=${product.id}`);
         }
 
-        const colorOptionsHTML = product.colors
-            .map(color => `<option value="${color}">${color}</option>`)
-            .join('');
+        const colorOptionsHTML = product.colors.map(color => `<option value="${color}">${color}</option>`).join('');
 
         document.getElementById('product-container').innerHTML = `
             <div class="product-image-large">
@@ -134,9 +130,7 @@
 
             if (!productToAdd) return;
 
-            const existingItem = cart.find(
-                item => item.id === id && item.size === selectedSize && item.color === selectedColor
-            );
+            const existingItem = cart.find(item => item.id === id && item.size === selectedSize && item.color === selectedColor);
 
             if (existingItem) {
                 existingItem.quantity += 1;

@@ -26,7 +26,7 @@
                 top: 100%;
                 left: 0;
                 width: 100%;
-                background-color: #0a0a0a; /* Match your site's dark background */
+                background-color: #0a0a0a; 
                 padding: 20px;
                 text-align: center;
                 border-bottom: 1px solid #333;
@@ -35,11 +35,51 @@
             .nav-links.active { display: flex; }
             .nav-links a { margin: 10px 0; font-size: 1.1rem; }
         }
+
+        /* TAB BUTTON STYLES */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            color: #888;
+            border: 1px solid #333;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        .tab-btn:hover {
+            color: white;
+            border-color: #888;
+        }
+        .tab-btn.active {
+            background: var(--accent-color, white);
+            color: black;
+            border-color: var(--accent-color, white);
+        }
+
+        /* PRODUCT CATEGORY CONTAINERS */
+        .product-group {
+            display: none; 
+        }
+        .product-group.active {
+            display: block; 
+        }
     </style>
 </head>
 <body>
     <nav>
-        <a href="index.html" class="logo">SPCXMN.</a>
+        <!-- LOGO CHANGED TO SPXM -->
+        <a href="index.html" class="logo">SPXM.</a>
         <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
         <div class="nav-links" id="navLinks">
             <a href="shop.html" style="color: var(--accent-color);">Shop All</a>
@@ -50,120 +90,140 @@
 
     <main>
         <h1 class="page-title">All Products</h1>
-        <div class="grid-container">
-            
-            <!-- EXISTING ITEMS -->
-            <a href="product.html?id=1" class="product-card">
-                <div class="img-wrapper"><img src="chikupa4.jpeg" alt="Tee"></div>
-                <h3>Spacex Vision Tee</h3>
-                <p class="price">R445.00</p>
-            </a>
-            <a href="product.html?id=2" class="product-card">
-                <div class="img-wrapper"><img src="vhurukhup.jpeg" alt="Shorts"></div>
-                <h3>Utility Cargo Shorts</h3>
-                <p class="price">R355.00</p>
-            </a>
-            <a href="product.html?id=3" class="product-card">
-                <div class="img-wrapper"><img src="jesipink.jpeg" alt="Hoodie"></div>
-                <h3>Spacexwear Zip-Up</h3>
-                <p class="price">R475.00</p>
-            </a>
-            <a href="product.html?id=4" class="product-card">
-                <div class="img-wrapper"><img src="polo.jpeg" alt="Polo"></div>
-                <h3>Spacexman Rugby Polo</h3>
-                <p class="price">R360.00</p> <!-- Fixed typo from R3480 -->
-            </a>
-
-            <!-- NEW ITEMS FROM SCREENSHOTS -->
-            <a href="product.html?id=5" class="product-card">
-                <div class="img-wrapper"><img src="red.jpeg" alt="Berserker Club"></div>
-                <h3>Berserker Club</h3>
-                <p class="price">R348.00</p>
-            </a>
-            <div class="product-card" style="cursor: default;">
-                <div class="img-wrapper"><img src="ha1.jpeg" alt="SPXM"></div>
-                <h3>SPXM (Horse Graphic)</h3>
-                <p class="price" style="color: #888;">Dropping Soon...</p>
-            </div>
-            <div class="product-card" style="cursor: default;">
-                <div class="img-wrapper"><img src="ha2.jpeg" alt="Spacex Vision"></div>
-                <h3>Spacex Vision (Tan)</h3>
-                <p class="price" style="color: #888;">Dropping Soon...</p>
-            </div>
-            <div class="product-card" style="cursor: default;">
-                <div class="img-wrapper"><img src="ha3.jpeg" alt="Spaceman Back Print"></div>
-                <h3>Spaceman (Back Print)</h3>
-                <p class="price" style="color: #888;">Coming Soon</p>
-            </div>
-            <a href="product.html?id=6" class="product-card">
-                <div class="img-wrapper"><img src="auty.jpeg" alt="Spaceman White Tee"></div>
-                <h3>Spaceman (White)</h3>
-                <p class="price">R189.99</p>
-            </a>
-            <a href="product.html?id=7" class="product-card">
-                <div class="img-wrapper"><img src="sign.jpeg" alt="Spaceman Signature"></div>
-                <h3>Spaceman Signature</h3>
-                <p class="price">R229.99</p>
-            </a>
-            <a href="product.html?id=8" class="product-card">
-                <div class="img-wrapper"><img src="rotwelter.jpeg" alt="RotWEILER"></div>
-                <h3>RotWEILER</h3>
-                <p class="price">R209.99</p>
-            </a>
-            <a href="product.html?id=9" class="product-card">
-                <div class="img-wrapper"><img src="xman.jpeg" alt="Spacexman Black Tee"></div>
-                <h3>Spacexman (Black)</h3>
-                <p class="price">R189.99</p>
-            </a>
-            <a href="product.html?id=10" class="product-card">
-                <div class="img-wrapper"><img src="luvhi.jpeg" alt="Space&Roses!"></div>
-                <h3>Space&Roses!</h3>
-                <p class="price">R229.99</p>
-            </a>
-            <a href="product.html?id=11" class="product-card">
-                <div class="img-wrapper"><img src="mavhudzi.jpeg" alt="SpaceXMan New Edition"></div>
-                <h3>SpaceXMan :NEW EDITION</h3>
-                <p class="price">R169.99</p>
-            </a>
-            <a href="product.html?id=12" class="product-card">
-                <div class="img-wrapper"><img src="jesiwhite.jpeg" alt="Obsessive Cloud Hoodie"></div>
-                <h3>Obsessive Cloud (Cream Hoodie)</h3>
-                <p class="price">R399.99</p>
-            </a>
-            <a href="product.html?id=13" class="product-card">
-                <div class="img-wrapper"><img src="jesifhedxy.jpeg" alt="Summit Sage Trek Jacket"></div>
-                <h3>Summit Sage Trek Jacket</h3>
-                <p class="price">R399.99</p>
-            </a>
-            <a href="product.html?id=14" class="product-card">
-                <div class="img-wrapper"><img src="cap.jpeg" alt="SPXM Skull Cap"></div>
-                <h3>SPXM Skull Caps</h3>
-                <p class="price">R149.99</p>
-            </a>
-            <a href="product.html?id=15" class="product-card">
-                <div class="img-wrapper"><img src="tirekusuthu.jpeg" alt="Summit Sage Trek Set"></div>
-                <h3>Summit Sage Trek Collection (Set)</h3>
-                <p class="price">R779.99 <span style="font-size: 0.8rem; color: #888;">(Or R399 each)</span></p>
-            </a>
-            <a href="product.html?id=16" class="product-card">
-                <div class="img-wrapper"><img src="kunwadxi.jpeg" alt="Panel Cap"></div>
-                <h3>Panel Caps</h3>
-                <p class="price">R150.00</p>
-            </a>
-
+        
+        <!-- CATEGORY BUTTONS -->
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterProducts('tshirts', event)">T-Shirts & Tops</button>
+            <button class="tab-btn" onclick="filterProducts('hoodies', event)">Hoodies, Sets & Cargo</button>
+            <button class="tab-btn" onclick="filterProducts('caps', event)">Caps & Accessories</button>
         </div>
+
+        <!-- GROUP 1: T-SHIRTS & TOPS -->
+        <div id="tshirts" class="product-group active">
+            <div class="grid-container">
+                <a href="product.html?id=1" class="product-card">
+                    <div class="img-wrapper"><img src="chikupa4.jpeg" alt="Tee"></div>
+                    <h3>Spacex Vision Tee</h3>
+                    <p class="price">R445.00</p>
+                </a>
+                <a href="product.html?id=5" class="product-card">
+                    <div class="img-wrapper"><img src="red.jpeg" alt="Berserker Club"></div>
+                    <h3>Berserker Club</h3>
+                    <p class="price">R348.00</p>
+                </a>
+                <div class="product-card" style="cursor: default;">
+                    <div class="img-wrapper"><img src="ha1.jpeg" alt="SPXM"></div>
+                    <h3>SPXM (Horse Graphic)</h3>
+                    <p class="price" style="color: #888;">Dropping Soon...</p>
+                </div>
+                <div class="product-card" style="cursor: default;">
+                    <div class="img-wrapper"><img src="ha2.jpeg" alt="Spacex Vision"></div>
+                    <h3>Spacex Vision (Tan)</h3>
+                    <p class="price" style="color: #888;">Dropping Soon...</p>
+                </div>
+                <div class="product-card" style="cursor: default;">
+                    <div class="img-wrapper"><img src="ha3.jpeg" alt="Spaceman Back Print"></div>
+                    <h3>Spaceman (Back Print)</h3>
+                    <p class="price" style="color: #888;">Coming Soon</p>
+                </div>
+                <a href="product.html?id=6" class="product-card">
+                    <div class="img-wrapper"><img src="auty.jpeg" alt="Spaceman White Tee"></div>
+                    <h3>Spaceman (White)</h3>
+                    <p class="price">R189.99</p>
+                </a>
+                <a href="product.html?id=7" class="product-card">
+                    <div class="img-wrapper"><img src="sign.jpeg" alt="Spaceman Signature"></div>
+                    <h3>Spaceman Signature</h3>
+                    <p class="price">R229.99</p>
+                </a>
+                <a href="product.html?id=8" class="product-card">
+                    <div class="img-wrapper"><img src="rotwelter.jpeg" alt="RotWEILER"></div>
+                    <h3>RotWEILER</h3>
+                    <p class="price">R209.99</p>
+                </a>
+                <a href="product.html?id=9" class="product-card">
+                    <div class="img-wrapper"><img src="xman.jpeg" alt="Spacexman Black Tee"></div>
+                    <h3>Spacexman (Black)</h3>
+                    <p class="price">R189.99</p>
+                </a>
+                <a href="product.html?id=10" class="product-card">
+                    <div class="img-wrapper"><img src="luvhi.jpeg" alt="Space&Roses!"></div>
+                    <h3>Space&Roses!</h3>
+                    <p class="price">R229.99</p>
+                </a>
+                <a href="product.html?id=11" class="product-card">
+                    <div class="img-wrapper"><img src="mavhudzi.jpeg" alt="SpaceXMan New Edition"></div>
+                    <h3>SpaceXMan :NEW EDITION</h3>
+                    <p class="price">R169.99</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- GROUP 2: HOODIES, SETS & CARGO -->
+        <div id="hoodies" class="product-group">
+            <div class="grid-container">
+                <a href="product.html?id=2" class="product-card">
+                    <div class="img-wrapper"><img src="vhurukhup.jpeg" alt="Shorts"></div>
+                    <h3>Utility Cargo Shorts</h3>
+                    <p class="price">R355.00</p>
+                </a>
+                <a href="product.html?id=3" class="product-card">
+                    <div class="img-wrapper"><img src="jesipink.jpeg" alt="Hoodie"></div>
+                    <h3>Spacexwear Zip-Up</h3>
+                    <p class="price">R475.00</p>
+                </a>
+                <a href="product.html?id=12" class="product-card">
+                    <div class="img-wrapper"><img src="jesiwhite.jpeg" alt="Obsessive Cloud Hoodie"></div>
+                    <h3>Obsessive Cloud (Cream Hoodie)</h3>
+                    <p class="price">R399.99</p>
+                </a>
+                <a href="product.html?id=13" class="product-card">
+                    <div class="img-wrapper"><img src="jesifhedxy.jpeg" alt="Summit Sage Trek Jacket"></div>
+                    <h3>Summit Sage Trek Jacket</h3>
+                    <p class="price">R399.99</p>
+                </a>
+                <a href="product.html?id=15" class="product-card">
+                    <div class="img-wrapper"><img src="tirekusuthu.jpeg" alt="Summit Sage Trek Set"></div>
+                    <h3>Summit Sage Trek Collection (Set)</h3>
+                    <p class="price">R779.99 <span style="font-size: 0.8rem; color: #888;">(Or R399 each)</span></p>
+                </a>
+            </div>
+        </div>
+
+        <!-- GROUP 3: CAPS & ACCESSORIES -->
+        <div id="caps" class="product-group">
+            <div class="grid-container">
+                <a href="product.html?id=14" class="product-card">
+                    <div class="img-wrapper"><img src="cap.jpeg" alt="SPXM Skull Cap"></div>
+                    <h3>SPXM Skull Caps</h3>
+                    <p class="price">R149.99</p>
+                </a>
+                <a href="product.html?id=16" class="product-card">
+                    <div class="img-wrapper"><img src="kunwadxi.jpeg" alt="Panel Cap"></div>
+                    <h3>Panel Caps</h3>
+                    <p class="price">R150.00</p>
+                </a>
+            </div>
+        </div>
+
     </main>
 
     <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
+    
     <script>
-        // Mobile Menu Logic
         function toggleMenu() {
             document.getElementById('navLinks').classList.toggle('active');
         }
 
-        // Cart Count Logic
         let cart = JSON.parse(localStorage.getItem('spacexmanCart')) || [];
         document.querySelectorAll('.cart-count').forEach(el => el.innerText = cart.reduce((total, item) => total + item.quantity, 0));
+
+        function filterProducts(category, event) {
+            document.querySelectorAll('.product-group').forEach(group => group.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(category).classList.add('active');
+            event.target.classList.add('active');
+        }
     </script>
 </body>
 </html>
