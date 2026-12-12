@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACEXMAN | Lookbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SPCXMN.</a>
+        <div class="nav-links">
+            <a href="shop.html">Shop All</a>
+            <a href="lookbook.html" style="color: var(--accent-color);">Lookbook</a>
+            <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1 class="page-title">The Lookbook</h1>
+        <div class="gallery-grid">
+
+            <!-- 7 IMAGES + 1 VIDEO. Swap the src values for your own files. -->
+
+            <img class="gallery-item" src="zinepe1.jpeg" alt="Look 1">
+            <img class="gallery-item" src="zinepe2.jpeg" alt="Look 2">
+            <img class="gallery-item" src="zinepe3.jpeg" alt="Look 3">
+            <img class="gallery-item" src="msidxana.jpeg" alt="Look 4">
+
+            <!-- Video sits in the grid alongside the images -->
+            <video class="gallery-item" autoplay loop muted playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <img class="gallery-item" src="vhurukhu l.jpeg" alt="Look 5">
+            <img class="gallery-item" src="jesipink.jpeg" alt="Look 6">
+            <img class="gallery-item" src="baji.jpeg" alt="Look 7">
+
+        </div>
+    </main>
+
+    <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('spacexmanCart')) || [];
+        document.querySelectorAll('.cart-count').forEach(el => el.innerText = cart.reduce((total, item) => total + item.quantity, 0));
+    </script>
+</body>
+</html>

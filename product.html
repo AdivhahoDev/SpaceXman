@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACEXMAN | Product</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SPCXMN.</a>
+        <div class="nav-links">
+            <a href="shop.html">Shop All</a>
+            <a href="lookbook.html">Lookbook</a>
+            <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="product-detail" id="product-container"></div>
+    </main>
+
+    <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
+
+    <script>
+        // PRODUCT DATABASE (Updated with your exact image names)
+        const products = [
+            // Existing Items
+            { id: 1, name: "Spacex Vision Tee", price: 445.00, img: "chikupa4.jpeg", colors: ["Black", "White"] },
+            { id: 2, name: "Utility Cargo Shorts", price: 355.00, img: "vhurukhup.jpeg", colors: ["Blue Denim", "Black"] },
+            { id: 3, name: "Spacexwear Zip-Up", price: 475.00, img: "jesipink.jpeg", colors: ["Pink", "Black", "Grey"] },
+            { id: 4, name: "Spacexman Rugby Polo", price: 360.00, img: "polo.jpeg", colors: ["Red", "Navy"] },
+            
+            // New Items
+            { id: 5, name: "Berserker Club", price: 348.00, img: "red.jpeg", colors: ["Red"] },
+            { id: 6, name: "Spaceman (White)", price: 189.99, img: "auty.jpeg", colors: ["White"] },
+            { id: 7, name: "Spaceman Signature", price: 229.99, img: "sign.jpeg", colors: ["Black"] },
+            { id: 8, name: "RotWEILER", price: 209.99, img: "rotwelter.jpeg", colors: ["Black"] },
+            { id: 9, name: "Spacexman (Black)", price: 189.99, img: "xman.jpeg", colors: ["Black"] },
+            { id: 10, name: "Space&Roses!", price: 229.99, img: "luvhi.jpeg", colors: ["Black"] },
+            { id: 11, name: "SpaceXMan :NEW EDITION", price: 169.99, img: "mavhudzi.jpeg", colors: ["Black"] },
+            { id: 12, name: "Obsessive Cloud", price: 399.99, img: "jesiwhite.jpeg", colors: ["Cream"] },
+            { id: 13, name: "Summit Sage Trek Jacket", price: 399.99, img: "jesifhedxy.jpeg", colors: ["Black"] },
+            { id: 14, name: "SPXM Skull Cap", price: 149.99, img: "cap.jpeg", colors: ["Black"] },
+            { id: 15, name: "Summit Sage Trek Set", price: 779.99, img: "tirekusuthu.jpeg", colors: ["Black"] },
+            { id: 16, name: "Panel Cap", price: 150.00, img: "kunwadxi.jpeg", colors: ["Red"] }
+        ];
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id')) || 1;
+
+        // Fall back gracefully if id doesn't match anything
+        const product = products.find(p => p.id === productId) || products[0];
+
+        if (!products.some(p => p.id === productId)) {
+            history.replaceState(null, '', `?id=${product.id}`);
+        }
+
+        // Render Colour Options dynamically
+        const colorOptionsHTML = product.colors
+            .map(color => `<option value="${color}">${color}</option>`)
+            .join('');
+
+        document.getElementById('product-container').innerHTML = `
+            <div class="product-image-large">
+                <img src="${product.img}" alt="${product.name}">
+            </div>
+            <div class="product-info">
+                <h1>${product.name}</h1>
+                <p class="price">R${product.price.toFixed(2)}</p>
+                <p style="color: #aaa; margin-bottom: 20px;">Heavyweight boxy fit. Built for the streets.</p>
+                
+                <label style="display:block; margin-bottom: 10px; font-weight: bold;">Select Colour:</label>
+                <select id="color">
+                    ${colorOptionsHTML}
+                </select>
+
+                <label style="display:block; margin-bottom: 10px; font-weight: bold;">Select Size:</label>
+                <select id="size">
+                    <option value="S">Small (S)</option>
+                    <option value="M">Medium (M)</option>
+                    <option value="L">Large (L)</option>
+                    <option value="XL">Extra Large (XL)</option>
+                </select>
+
+                <button onclick="addToCart(${product.id})" class="btn add-to-cart">Add To Cart</button>
+            </div>
+        `;
+
+        let cart = JSON.parse(localStorage.getItem('spacexmanCart')) || [];
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.innerText = count);
+        }
+        updateCartCount();
+
+        function addToCart(id) {
+            const selectedSize = document.getElementById('size').value;
+            const selectedColor = document.getElementById('color').value;
+            const productToAdd = products.find(p => p.id === id);
+
+            if (!productToAdd) return;
+
+            const existingItem = cart.find(
+                item => item.id === id && item.size === selectedSize && item.color === selectedColor
+            );
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...productToAdd, size: selectedSize, color: selectedColor, quantity: 1 });
+            }
+
+            localStorage.setItem('spacexmanCart', JSON.stringify(cart));
+            updateCartCount();
+
+            alert(`${productToAdd.name}\nColour: ${selectedColor}\nSize: ${selectedSize}\nPrice: R${productToAdd.price.toFixed(2)}\nAdded to cart!`);
+        }
+    </script>
+</body>
+</html>

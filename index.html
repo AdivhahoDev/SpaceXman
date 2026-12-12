@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACEXMAN | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SPCXMN.</a>
+        <div class="nav-links">
+            <a href="shop.html">Shop All</a>
+            <a href="lookbook.html">Lookbook</a>
+            <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <!-- Replace src with your own video file -->
+            <video autoplay loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-fashion-model-posing-in-a-black-studio-39864-large.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>DEFINING<br>THE NEW WAVE</h1>
+                <a href="shop.html" class="btn">Shop The Drop</a>
+            </div>
+        </section>
+
+        <div class="marquee">
+            <div class="marquee-content">
+                SPACEXMAN • NEW COLLECTION OUT NOW • LIMITED EDITION • SPACEXMAN • NEW COLLECTION OUT NOW • 
+            </div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('spacexmanCart')) || [];
+        document.querySelectorAll('.cart-count').forEach(el => el.innerText = cart.reduce((total, item) => total + item.quantity, 0));
+    </script>
+</body>
+</html>

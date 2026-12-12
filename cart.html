@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACEXMAN | Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SPCXMN.</a>
+        <div class="nav-links">
+            <a href="shop.html">Shop All</a>
+            <a href="lookbook.html">Lookbook</a>
+            <a href="cart.html" style="color: var(--accent-color);">Cart (<span class="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1 class="page-title">Your Cart</h1>
+        <div class="cart-container" id="cart-container"></div>
+    </main>
+
+    <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
+
+    <script>
+        // 1. PUT YOUR WHATSAPP NUMBER HERE (Country code, no + or spaces)
+        const myWhatsAppNumber = "27608356101";
+
+        let cart = JSON.parse(localStorage.getItem('spacexmanCart')) || [];
+        const container = document.getElementById('cart-container');
+
+        document.querySelectorAll('.cart-count').forEach(el => el.innerText = cart.reduce((total, item) => total + item.quantity, 0));
+
+        if (cart.length === 0) {
+            container.innerHTML = `<p style="text-align:center; padding: 40px;">Your cart is empty. <a href="shop.html" style="color:var(--accent-color);">Go shopping</a>.</p>`;
+        } else {
+            let total = 0;
+            let cartHTML = '';
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                cartHTML += `
+                    <div class="cart-item">
+                        <div style="display:flex; align-items:center; gap:20px;">
+                            <img src="${item.img}" style="width:80px; height:80px; object-fit:cover;">
+                            <div>
+                                <h3>${item.name}</h3>
+                                <p style="color: #888; font-size: 0.9rem;">Colour: ${item.color} | Size: ${item.size} | Qty: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600;">R${(item.price * item.quantity).toFixed(2)}</p>
+                            <button onclick="removeItem(${index})" style="background:none; border:none; color:red; cursor:pointer; margin-top:10px; font-size:0.8rem;">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartHTML += `
+                <div class="cart-summary">
+                    <h3>Subtotal: R${total.toFixed(2)}</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-bottom: 20px;">Shipping calculated on WhatsApp.</p>
+                    <button onclick="checkoutViaWhatsApp(${total})" class="btn whatsapp-btn">Checkout via WhatsApp</button>
+                </div>
+            `;
+
+            container.innerHTML = cartHTML;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('spacexmanCart', JSON.stringify(cart));
+            location.reload(); 
+        }
+
+        function checkoutViaWhatsApp(total) {
+            let message = `Hi Spacexman! I would like to place an order:\n\n🛒 *MY CART*\n`;
+            
+            cart.forEach(item => {
+                message += `- ${item.quantity}x ${item.name} (Colour: ${item.color}, Size: ${item.size}) - R${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+
+            message += `\n💰 *TOTAL: R${total.toFixed(2)}*\n\nPlease let me know how to proceed with payment and shipping!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${myWhatsAppNumber}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
