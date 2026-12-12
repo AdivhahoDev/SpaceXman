@@ -6,11 +6,42 @@
     <title>SPACEXMAN | Product</title>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* MOBILE NAVIGATION FIX */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: row; justify-content: space-between; padding: 15px; position: relative; }
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #0a0a0a; 
+                padding: 20px;
+                text-align: center;
+                border-bottom: 1px solid #333;
+                z-index: 100;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { margin: 10px 0; font-size: 1.1rem; }
+        }
+    </style>
 </head>
 <body>
     <nav>
         <a href="index.html" class="logo">SPCXMN.</a>
-        <div class="nav-links">
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="nav-links" id="navLinks">
             <a href="shop.html">Shop All</a>
             <a href="lookbook.html">Lookbook</a>
             <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
@@ -24,15 +55,17 @@
     <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
 
     <script>
-        // PRODUCT DATABASE (Updated with your exact image names)
+        // Mobile Menu Logic
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // PRODUCT DATABASE 
         const products = [
-            // Existing Items
             { id: 1, name: "Spacex Vision Tee", price: 445.00, img: "chikupa4.jpeg", colors: ["Black", "White"] },
             { id: 2, name: "Utility Cargo Shorts", price: 355.00, img: "vhurukhup.jpeg", colors: ["Blue Denim", "Black"] },
             { id: 3, name: "Spacexwear Zip-Up", price: 475.00, img: "jesipink.jpeg", colors: ["Pink", "Black", "Grey"] },
             { id: 4, name: "Spacexman Rugby Polo", price: 360.00, img: "polo.jpeg", colors: ["Red", "Navy"] },
-            
-            // New Items
             { id: 5, name: "Berserker Club", price: 348.00, img: "red.jpeg", colors: ["Red"] },
             { id: 6, name: "Spaceman (White)", price: 189.99, img: "auty.jpeg", colors: ["White"] },
             { id: 7, name: "Spaceman Signature", price: 229.99, img: "sign.jpeg", colors: ["Black"] },
@@ -50,14 +83,12 @@
         const urlParams = new URLSearchParams(window.location.search);
         const productId = parseInt(urlParams.get('id')) || 1;
 
-        // Fall back gracefully if id doesn't match anything
         const product = products.find(p => p.id === productId) || products[0];
 
         if (!products.some(p => p.id === productId)) {
             history.replaceState(null, '', `?id=${product.id}`);
         }
 
-        // Render Colour Options dynamically
         const colorOptionsHTML = product.colors
             .map(color => `<option value="${color}">${color}</option>`)
             .join('');

@@ -6,11 +6,42 @@
     <title>SPACEXMAN | Lookbook</title>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* MOBILE NAVIGATION FIX */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: row; justify-content: space-between; padding: 15px; position: relative; }
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #0a0a0a; 
+                padding: 20px;
+                text-align: center;
+                border-bottom: 1px solid #333;
+                z-index: 100;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { margin: 10px 0; font-size: 1.1rem; }
+        }
+    </style>
 </head>
 <body>
     <nav>
         <a href="index.html" class="logo">SPCXMN.</a>
-        <div class="nav-links">
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="nav-links" id="navLinks">
             <a href="shop.html">Shop All</a>
             <a href="lookbook.html" style="color: var(--accent-color);">Lookbook</a>
             <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
@@ -18,31 +49,29 @@
     </nav>
 
     <main>
-        <h1 class="page-title">The Lookbook</h1>
-        <div class="gallery-grid">
-
-            <!-- 7 IMAGES + 1 VIDEO. Swap the src values for your own files. -->
-
-            <img class="gallery-item" src="zinepe1.jpeg" alt="Look 1">
-            <img class="gallery-item" src="zinepe2.jpeg" alt="Look 2">
-            <img class="gallery-item" src="zinepe3.jpeg" alt="Look 3">
-            <img class="gallery-item" src="msidxana.jpeg" alt="Look 4">
-
-            <!-- Video sits in the grid alongside the images -->
-            <video class="gallery-item" autoplay loop muted playsinline>
-                <source src="video.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-
-            <img class="gallery-item" src="vhurukhu l.jpeg" alt="Look 5">
-            <img class="gallery-item" src="jesipink.jpeg" alt="Look 6">
-            <img class="gallery-item" src="baji.jpeg" alt="Look 7">
-
+        <h1 class="page-title">Lookbook</h1>
+        
+        <div class="grid-container">
+            <!-- ADD YOUR LOOKBOOK IMAGES HERE -->
+            <!-- Example: -->
+            <!-- <div class="img-wrapper"><img src="your-image-1.jpeg" alt="Lookbook Image"></div> -->
+            <!-- <div class="img-wrapper"><img src="your-image-2.jpeg" alt="Lookbook Image"></div> -->
+            
+            <p style="text-align: center; width: 100%; color: #888; padding: 40px;">
+                (Your lookbook images will go here)
+            </p>
         </div>
     </main>
 
     <footer><p>&copy; 2024 Spacexman Clothing. All rights reserved.</p></footer>
+
     <script>
+        // Mobile Menu Logic
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Cart Count Logic
         let cart = JSON.parse(localStorage.getItem('spacexmanCart')) || [];
         document.querySelectorAll('.cart-count').forEach(el => el.innerText = cart.reduce((total, item) => total + item.quantity, 0));
     </script>
